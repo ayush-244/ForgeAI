@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -52,7 +53,21 @@ def _rate(value) -> str:
     return f"{float(value):.1%}"
 
 
+def _sync_streamlit_secrets() -> None:
+    """Populate os.environ from top-level Streamlit secrets when available."""
+    try:
+        secrets = st.secrets
+        for key in secrets:
+            value = secrets[key]
+            if isinstance(value, (str, int, float, bool)) and key not in os.environ:
+                os.environ[key] = str(value)
+    except Exception:
+        # No secrets.toml configured (normal for local .env or Docker env vars).
+        pass
+
+
 def main() -> None:
+    _sync_streamlit_secrets()
     st.sidebar.title("ForgeAI")
     st.sidebar.caption("Build a grounded agent from a brief and documents.")
     page = st.sidebar.radio("Section", PAGES)

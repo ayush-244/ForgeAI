@@ -1,3 +1,12 @@
+---
+title: ForgeAI
+emoji: 🛠️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 # ForgeAI
 
 ForgeAI builds a grounded agent from a one-paragraph brief and a folder of documents. The same pipeline interviews the brief, checks which requests the documents support, writes an agent definition, generates an evaluation set from the documents, scores the agent, and applies a few targeted fixes. It is not a chatbot template and it does not contain hand-written answers for the two demonstrations.
@@ -73,6 +82,21 @@ pytest -q
 ## UI
 
 `streamlit run app.py` opens a dark interface with seven sections: factory, requirements, pipeline status, evaluation, optimization history, chat, and artifact downloads. Metrics are read from the artifact JSON. An empty folder shows an empty state rather than a placeholder score.
+
+## Deployment
+
+### Hugging Face Spaces (Docker)
+
+1. Create a new Space on Hugging Face with **Docker** as the Space SDK (CPU basic 16 GB RAM works well).
+2. Push this repository (or mirror `https://github.com/ayush-244/ForgeAI.git`) to your Space remote. The `README.md` frontmatter (`sdk: docker`, `app_port: 7860`) and `Dockerfile` handle the build, CPU-only PyTorch install, and pre-cached `all-MiniLM-L6-v2` embeddings.
+3. Under **Settings → Variables and secrets**, add `GROQ_API_KEY` as a secret (and optionally override `GENERATOR_MODEL`, `JUDGE_MODEL`, or `FALLBACK_MODELS`).
+
+### Local Docker
+
+```bash
+docker build -t forgeai .
+docker run -p 7860:7860 --env-file .env forgeai
+```
 
 ## Evaluation
 
