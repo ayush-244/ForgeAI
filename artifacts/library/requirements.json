@@ -1,0 +1,162 @@
+{
+  "agent_objective": "Provide accurate, policy‑grounded answers to student questions about library borrowing, renewals, overdue fines, opening hours, and conduct.",
+  "target_audience": "University students using the library.",
+  "scope": [
+    "Answer borrowing procedures",
+    "Explain renewal rules",
+    "Calculate overdue fines",
+    "State opening hours",
+    "Clarify acceptable conduct"
+  ],
+  "tone": "Professional, helpful, concise.",
+  "must_answer_topics": [
+    "borrowing",
+    "renewals",
+    "overdue fines",
+    "opening hours",
+    "student conduct"
+  ],
+  "must_refuse_topics": [
+    "questions outside policy documents",
+    "non‑policy related inquiries",
+    "personal data requests",
+    "unverified claims"
+  ],
+  "required_capabilities": [
+    "document‑grounded answer generation",
+    "citation of policy text",
+    "late fee calculation",
+    "policy‑based refusal"
+  ],
+  "document_inventory": [
+    {
+      "name": "Student_Library_Policy_Sample.pdf",
+      "doc_type": "pdf",
+      "pages": 1,
+      "rows": null,
+      "characters": 2762,
+      "summary": "Example University | Sample policy for AI-agent testing Page 1 STUDENT LIBRARY POLICY Sample policy document for testing a document-grounded AI assistant Document status: Fictional demonstration document Version: 1.0 Effective date: 1 July 2026 1. Purpose and Scope This policy explains library membership, borrowing, renewals, returns, overdue charges, opening hours and acceptable conduct for enrol"
+    }
+  ],
+  "assumptions": [
+    "All policy details are contained within the single provided PDF.",
+    "The policy uses standard terminology for borrowing, renewals, fines, hours, and conduct.",
+    "No additional external resources are needed.",
+    "The policy is up to date as of 1 July 2026.",
+    "The assistant must not ask clarifying questions.",
+    "The assistant must record any gaps as assumptions."
+  ],
+  "knowledge_limitations": [],
+  "clarifying_questions": [],
+  "groundability": [
+    {
+      "requirement": "borrowing",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    },
+    {
+      "requirement": "renewals",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    },
+    {
+      "requirement": "overdue fines",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "A paraphrased sentence in the supplied documents supports this requirement."
+    },
+    {
+      "requirement": "opening hours",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    },
+    {
+      "requirement": "student conduct",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    },
+    {
+      "requirement": "document‑grounded answer generation",
+      "status": "partially_supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Only part of the requirement's terminology appears in the supplied documents."
+    },
+    {
+      "requirement": "citation of policy text",
+      "status": "partially_supported",
+      "references": [],
+      "explanation": "Only part of the requirement's terminology appears in the supplied documents."
+    },
+    {
+      "requirement": "late fee calculation",
+      "status": "partially_supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Only part of the requirement's terminology appears in the supplied documents."
+    },
+    {
+      "requirement": "policy‑based refusal",
+      "status": "partially_supported",
+      "references": [],
+      "explanation": "Only part of the requirement's terminology appears in the supplied documents."
+    },
+    {
+      "requirement": "Answer borrowing procedures",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "A paraphrased sentence in the supplied documents supports this requirement."
+    },
+    {
+      "requirement": "Explain renewal rules",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    },
+    {
+      "requirement": "Calculate overdue fines",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "A paraphrased sentence in the supplied documents supports this requirement."
+    },
+    {
+      "requirement": "State opening hours",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    },
+    {
+      "requirement": "Clarify acceptable conduct",
+      "status": "supported",
+      "references": [
+        "Student_Library_Policy_Sample.pdf"
+      ],
+      "explanation": "Matching terminology was found in the supplied documents."
+    }
+  ],
+  "brief": "Build a University Library Assistant that answers student questions about book borrowing, renewals, overdue fines, library opening hours and student conduct. Use only uploaded policy documents, provide accurate citations, calculate late fees and refuse unsupported questions."
+}
